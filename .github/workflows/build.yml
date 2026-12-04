@@ -11,9 +11,10 @@ jobs:
           java-version: '17'
       - name: Compile & Sign APK
         run: |
-          cat << 'EOF' > AndroidManifest.xml
+          NS="http://schemas.android"".""com/apk/res/android"
+          cat << EOF > AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com"
+          <manifest xmlns:android="$NS"
               package="com.remix.app"
               android:versionCode="1"
               android:versionName="1.0">
