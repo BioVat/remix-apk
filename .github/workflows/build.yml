@@ -11,6 +11,28 @@ jobs:
           java-version: '17'
       - name: Compile & Sign APK
         run: |
+          cat << 'EOF' > AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://android.com"
+              package="com.remix.app"
+              android:versionCode="1"
+              android:versionName="1.0">
+              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="Remix" android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
           SDK=$ANDROID_HOME/platforms/android-35/android.jar
           TOOLS=$ANDROID_HOME/build-tools/35.0.0
           mkdir -p build
